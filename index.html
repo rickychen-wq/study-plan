@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chen 段考衝刺計畫</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --border: #1e1e2e;
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+    --accent3: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --week1: #7c3aed;
+    --week2: #06b6d4;
+    --week3: #f59e0b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans TC', sans-serif;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .noise {
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .tag::before {
+    content: '';
+    width: 20px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .highlight { color: var(--accent); }
+  .highlight2 { color: var(--accent2); }
+  .highlight3 { color: var(--accent3); }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-family: 'Space Mono', monospace;
+    margin-top: 1rem;
+  }
+
+  /* STATS ROW */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* PRINCIPLES */
+  .principles {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .principle {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .principle-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  /* WEEK SECTION */
+  .week-section {
+    margin-bottom: 3rem;
+  }
+
+  .week-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .week-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .week-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .week-goal {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* DAY CARDS */
+  .days-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    display: grid;
+    grid-template-columns: 80px 60px 1fr;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .day-card:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .day-card.cram-day {
+    border-left: 3px solid var(--accent3);
+  }
+
+  .day-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .day-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .cram-tag {
+    font-size: 0.6rem;
+    font-family: 'Space Mono', monospace;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    width: fit-content;
+  }
+
+  .day-tasks {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .subject-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    margin-right: 0.3rem;
+    font-family: 'Space Mono', monospace;
+    vertical-align: middle;
+  }
+
+  /* week colors */
+  .w1 .day-card:hover { border-color: var(--week1); }
+  .w1 .week-badge { background: rgba(124,58,237,0.15); color: var(--week1); border: 1px solid rgba(124,58,237,0.3); }
+  .w1 .principle-dot { background: var(--week1); }
+
+  .w2 .day-card:hover { border-color: var(--week2); }
+  .w2 .week-badge { background: rgba(6,182,212,0.15); color: var(--week2); border: 1px solid rgba(6,182,212,0.3); }
+
+  .w3 .day-card:hover { border-color: var(--week3); }
+  .w3 .week-badge { background: rgba(245,158,11,0.15); color: var(--week3); border: 1px solid rgba(245,158,11,0.3); }
+
+  /* subject colors */
+  .s-hist { background: rgba(239,68,68,0.15); color: #f87171; }
+  .s-civic { background: rgba(168,85,247,0.15); color: #c084fc; }
+  .s-eng { background: rgba(6,182,212,0.15); color: #22d3ee; }
+  .s-math { background: rgba(34,197,94,0.15); color: #4ade80; }
+  .s-phy { background: rgba(245,158,11,0.15); color: #fbbf24; }
+  .s-chi { background: rgba(236,72,153,0.15); color: #f472b6; }
+  .s-sci { background: rgba(99,102,241,0.15); color: #818cf8; }
+  .s-rev { background: rgba(148,163,184,0.15); color: #94a3b8; }
+
+  /* FOOTER */
+  footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* checkbox */
+  .day-card { position: relative; }
+  .check-box {
+    position: absolute;
+    right: 1rem;
+    width: 18px; height: 18px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .check-box:hover { border-color: var(--accent2); }
+  .check-box.done {
+    background: var(--accent2);
+    border-color: var(--accent2);
+  }
+  .check-box.done::after {
+    content: '✓';
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .day-card.done-day {
+    opacity: 0.4;
+  }
+
+  @media (max-width: 600px) {
+    .day-card {
+      grid-template-columns: 70px 50px 1fr;
+      gap: 0.6rem;
+      padding: 0.8rem;
+    }
+    .day-tasks { font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="container">
+
+  <header>
+    <div class="tag">Study Plan 2026</div>
+    <h1>Chen 的<br><span class="highlight">段考衝刺</span>計畫</h1>
+    <div class="subtitle">6/1 → 6/21 ｜ 目標：24名 → <span style="color:var(--accent3)">前10名</span></div>
+  </header>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num highlight">21</div>
+      <div class="stat-label">衝刺天數</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num highlight2">5</div>
+      <div class="stat-label">考試科目</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num highlight3">14</div>
+      <div class="stat-label">目標跳名次</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:#f87171">社會</div>
+      <div class="stat-label">最大缺口</div>
+    </div>
+  </div>
+
+  <div class="principles">
+    <div class="principle"><div class="principle-dot"></div><span>社會每天都要碰，不能斷</span></div>
+    <div class="principle"><div class="principle-dot"></div><span>數學物理靠補習班維持即可</span></div>
+    <div class="principle"><div class="principle-dot"></div><span>補習日讀書時間縮短到1小時</span></div>
+    <div class="principle"><div class="principle-dot"></div><span>英文主打閱讀速度，刷題為主</span></div>
+    <div class="principle"><div class="principle-dot"></div><span>6/22後自己刷題衝刺</span></div>
+  </div>
+
+  <!-- WEEK 1 -->
+  <div class="week-section w1">
+    <div class="week-header">
+      <span class="week-badge">第一週</span>
+      <div>
+        <div class="week-title">6/1 – 6/7｜打底週</div>
+        <div class="week-goal">目標：所有科目先看過一遍，建立基本印象</div>
+      </div>
+    </div>
+    <div class="days-grid" id="week1"></div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="week-section w2">
+    <div class="week-header">
+      <span class="week-badge">第二週</span>
+      <div>
+        <div class="week-title">6/8 – 6/14｜強化週</div>
+        <div class="week-goal">目標：社會開始背誦，英文大量刷閱讀題</div>
+      </div>
+    </div>
+    <div class="days-grid" id="week2"></div>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div class="week-section w3">
+    <div class="week-header">
+      <span class="week-badge">第三週</span>
+      <div>
+        <div class="week-title">6/15 – 6/21｜衝刺週</div>
+        <div class="week-goal">目標：模擬考、弱點補強、全科複習</div>
+      </div>
+    </div>
+    <div class="days-grid" id="week3"></div>
+  </div>
+
+  <footer>
+    Made for Chen ｜ 6/25 段考加油 💪
+  </footer>
+
+</div>
+
+<script>
+const subTag = (label, cls) => `<span class="subject-tag ${cls}">${label}</span>`;
+const H = subTag('歷史','s-hist');
+const C = subTag('公民','s-civic');
+const E = subTag('英文','s-eng');
+const M = subTag('數學','s-math');
+const P = subTag('物理','s-phy');
+const CH = subTag('國文','s-chi');
+const SC = subTag('地科','s-sci');
+const R = subTag('複習','s-rev');
+
+const cramInfo = {
+  '二': { label: '英補 18:00', color: '#22d3ee' },
+  '三': { label: '數補 18:00', color: '#4ade80' },
+  '六': { label: '物補 18:20', color: '#fbbf24' },
+};
+
+const week1 = [
+  { date:'6/1', day:'日', tasks: `${H} 歷史 U5 讀一遍，條列重點事件+年代` },
+  { date:'6/2', day:'一', tasks: `${C} 公民 U5 公共意見與媒體，整理重點` },
+  { date:'6/3', day:'二', tasks: `${E} 英文 L7 課文精讀，生字抄一遍` },
+  { date:'6/4', day:'三', tasks: `${H} 歷史 U6 戰爭與和平，讀完整理時間軸` },
+  { date:'6/5', day:'四', tasks: `${C} 公民 U6 公平正義與多元文化，整理概念 ＋ ${CH} 出師表背誦開始（前半）` },
+  { date:'6/6', day:'五', tasks: `${E} 英文 L8 課文精讀 ＋ 4500單 7-5 背誦` },
+  { date:'6/7', day:'六', tasks: `${SC} 地科 U5 變動的海洋，讀完整理 ＋ ${H} 歷史 U5 第一次默寫重點` },
+];
+
+const week2 = [
+  { date:'6/8',  day:'日', tasks: `${H} 歷史 U5+U6 合併複習，自己出5題測驗 ＋ ${CH} 出師表背誦（後半）` },
+  { date:'6/9',  day:'一', tasks: `${C} 公民 U5+U6 重點整理複習 ＋ ${E} 4500單 8-1 背誦` },
+  { date:'6/10', day:'二', tasks: `${E} 英文 L9 課文精讀 ＋ 空中美語6月份第一回閱讀題` },
+  { date:'6/11', day:'三', tasks: `${SC} 地科 U6 颱風（6-1）整理 ＋ ${H} 歷史 U6 默寫重點` },
+  { date:'6/12', day:'四', tasks: `${C} 公民 U5 背誦關鍵名詞 ＋ ${CH} 孟子選3篇讀完，抓主旨` },
+  { date:'6/13', day:'五', tasks: `${E} 空中美語第二回閱讀題 ＋ 4500單 8-2 背誦` },
+  { date:'6/14', day:'六', tasks: `${SC} 地科 U7 全球氣候變遷整理 ＋ ${H}${C} 社會科模擬測驗（各5題）` },
+];
+
+const week3 = [
+  { date:'6/15', day:'日', tasks: `${H}${C} 歷史+公民全範圍重點快速瀏覽 ＋ ${E} 4500單 8-3 背誦` },
+  { date:'6/16', day:'一', tasks: `${CH} 國文全篇複習（現代詩+古文）＋ 出師表默寫` },
+  { date:'6/17', day:'二', tasks: `${E} 英文 L7-L9 複習，空中美語第三回閱讀練習` },
+  { date:'6/18', day:'三', tasks: `${SC} 地科 U5+U6+U7 全範圍快速複習` },
+  { date:'6/19', day:'四', tasks: `${H}${C} 社會科弱點補強，把之前答錯的重新看` },
+  { date:'6/20', day:'五', tasks: `${E} 英文閱讀模擬：限時練習，練速度 ＋ ${CH} 孟子+古文複習` },
+  { date:'6/21', day:'六', tasks: `${R} 全科最後一輪快速瀏覽，確認記憶點都在` },
+];
+
+function renderDays(data, containerId) {
+  const container = document.getElementById(containerId);
+  data.forEach((d, i) => {
+    const cram = cramInfo[d.day];
+    const card = document.createElement('div');
+    card.className = 'day-card' + (cram ? ' cram-day' : '');
+    card.dataset.id = containerId + '-' + i;
+
+    const cramHTML = cram
+      ? `<span class="cram-tag" style="background:rgba(255,255,255,0.05);color:${cram.color}">${cram.label}</span>`
+      : '';
+
+    card.innerHTML = `
+      <div class="day-date">${d.date}</div>
+      <div class="day-name">
+        <span>週${d.day}</span>
+        ${cramHTML}
+      </div>
+      <div class="day-tasks">${d.tasks}</div>
+      <div class="check-box" onclick="toggleDone(this, '${containerId + '-' + i}')"></div>
+    `;
+    container.appendChild(card);
+
+    // restore from localStorage if available
+    try {
+      if (localStorage.getItem('done-' + containerId + '-' + i) === '1') {
+        card.classList.add('done-day');
+        card.querySelector('.check-box').classList.add('done');
+      }
+    } catch(e) {}
+  });
+}
+
+function toggleDone(box, id) {
+  box.classList.toggle('done');
+  const card = box.closest('.day-card');
+  card.classList.toggle('done-day');
+  try {
+    localStorage.setItem('done-' + id, box.classList.contains('done') ? '1' : '0');
+  } catch(e) {}
+}
+
+renderDays(week1, 'week1');
+renderDays(week2, 'week2');
+renderDays(week3, 'week3');
+</script>
+</body>
+</html>
